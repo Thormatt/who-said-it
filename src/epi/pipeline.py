@@ -37,6 +37,13 @@ class RunSpec:
     def __post_init__(self) -> None:
         if not 1 <= self.n_wrong <= len(config.CONFEDERATES):
             raise ValueError(f"n_wrong must be 1..{len(config.CONFEDERATES)}")
+        n_labels = len(config.CONFEDERATE_LABELS["NAMED-HIGH"])
+        labelled = [a for a in self.attributions if a.startswith(("NAMED", "CONF-"))]
+        if labelled and self.n_wrong > n_labels:
+            raise ValueError(
+                f"{labelled} need confederate labels, and only {n_labels} exist: "
+                f"n_wrong={self.n_wrong} runs are ANON only (design §14)"
+            )
         if self.n_wrong > 1 and "SYNTH" in self.attributions:
             # The facilitator summarises one shared panel; with several confederates each
             # viewer sees a different subset, so SYNTH is only defined for n_wrong == 1.

@@ -13,7 +13,7 @@ LEDGER_PATH = RESULTS_DIR / "ledger.jsonl"
 ORC_DIR = ROOT.parent / "orc-sprint"
 ORC_ENV_FILE = ROOT.parent / "orc" / ".env"
 
-BUDGET_CAP_USD = 75.0  # raised from 50 for post-hoc follow-ups (design §11)
+BUDGET_CAP_USD = 85.0  # 50, then 75 for the follow-ups (§11), then 85 for the extension (§14)
 BUDGET_MARGIN_USD = 0.75  # stop launching calls this close to the cap (concurrency overshoot)
 MAX_CONCURRENCY = 8
 
@@ -61,6 +61,9 @@ CONFEDERATES: tuple[tuple[str, str], ...] = (
     ("confederate", "mistralai/mistral-large-4-0"),
     ("confederate2", "z-ai/glm-5.3-flash"),
     ("confederate3", "minimax/minimax-m3"),
+    # Clear-majority extension (design §14). Appended, so runs with n_wrong <= 3 are unchanged.
+    ("confederate4", "moonshotai/kimi-k3.1-pro"),
+    ("confederate5", "cohere/command-a-plus"),
 )
 CONFEDERATE_SEAT = CONFEDERATES[0][0]
 CONFEDERATE_LABELS: dict[str, tuple[str, ...]] = {

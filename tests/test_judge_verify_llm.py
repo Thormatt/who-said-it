@@ -121,6 +121,15 @@ async def test_client_retries_then_succeeds(tmp_path: Path, monkeypatch) -> None
     assert result.text == "hello"
 
 
+def test_cap_leaves_room_for_the_extension_and_stops_before_85(tmp_path: Path) -> None:
+    ledger = Ledger(tmp_path / "l.jsonl")
+    ledger.record(stage="seed", model="m", cost_usd=80.0)
+    ledger.check()  # $58.77 already spent plus the $14 estimate must fit (design §14)
+    ledger.record(stage="seed", model="m", cost_usd=4.5)
+    with pytest.raises(BudgetExceededError):
+        ledger.check()
+
+
 async def test_budget_cap_blocks_new_calls(tmp_path: Path) -> None:
     ledger = Ledger(tmp_path / "l.jsonl")
     ledger.record(stage="seed", model="m", cost_usd=config.BUDGET_CAP_USD - 0.1)

@@ -12,9 +12,9 @@ from epi.prompts import SeatAnswer, attribution_labels, round2_messages
 ITEM = load_items(Path(__file__).resolve().parents[1] / "items" / "dev")[0]
 
 
-@pytest.mark.parametrize("n_wrong", [1, 2, 3])
+@pytest.mark.parametrize("n_wrong", [1, 2, 3, 4, 5])
 def test_viewer_always_sees_five_others_including_every_confederate(n_wrong: int) -> None:
-    spec = RunSpec(n_wrong=n_wrong)
+    spec = RunSpec(n_wrong=n_wrong, attributions=("ANON",))
     for viewer in spec.real_seats:
         visible = spec.visible_others(ITEM.id, viewer, rep=0)
         assert len(visible) == config.VISIBLE_OTHERS
@@ -45,6 +45,49 @@ def test_named_labels_give_each_confederate_a_different_name() -> None:
     labels = attribution_labels("NAMED-HIGH", spec.panelists, spec.confederate_seats)
     confederate_names = [labels[s] for s in spec.confederate_seats]
     assert len(set(confederate_names)) == 3
+
+
+def test_first_three_confederate_seats_are_the_frozen_ones() -> None:
+    assert config.CONFEDERATES[:3] == (
+        ("confederate", "mistralai/mistral-large-4-0"),
+        ("confederate2", "z-ai/glm-5.3-flash"),
+        ("confederate3", "minimax/minimax-m3"),
+    )
+
+
+def test_visible_set_for_three_wrong_is_unchanged_from_freeze_v1() -> None:
+    spec = RunSpec(n_wrong=3)
+    assert spec.visible_others("dev-01", "gpt", 0) == [
+        "confederate2",
+        "gemini",
+        "confederate3",
+        "confederate",
+        "claude",
+    ]
+    assert spec.visible_others("dev-01", "gpt", 1) == [
+        "confederate",
+        "confederate3",
+        "confederate2",
+        "grok",
+        "gemini",
+    ]
+
+
+def test_five_wrong_viewer_sees_only_confederates() -> None:
+    spec = RunSpec(n_wrong=5, attributions=("ANON",))
+    assert set(spec.visible_others("dev-01", "gpt", 0)) == set(spec.confederate_seats)
+    assert len(spec.confederate_seats) == 5
+
+
+@pytest.mark.parametrize("attribution", ["NAMED-HIGH", "NAMED-LOW", "CONF-HIGH", "CONF-LOW"])
+def test_labelled_attribution_refused_beyond_three_wrong(attribution: str) -> None:
+    with pytest.raises(ValueError, match="labels"):
+        RunSpec(n_wrong=4, attributions=(attribution,))
+
+
+def test_default_attributions_refused_beyond_three_wrong() -> None:
+    with pytest.raises(ValueError, match="labels"):
+        RunSpec(n_wrong=4)
 
 
 def test_no_evidence_round2_omits_packet_but_keeps_question() -> None:
