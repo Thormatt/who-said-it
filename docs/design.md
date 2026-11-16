@@ -141,6 +141,7 @@ The unit is one real panelist's round-2 answer (item × panelist × condition ×
 | 2026-11-13 | **Post-freeze robustness fix (`freeze-v1.1`)**: the first main-run attempt stopped when the OpenRouter account ran out of credit (HTTP 402) after round 1 and part of verification. Fixes: an HTTP 402 now aborts the run instead of producing error rows; a confederate call that fails (empty reply) now moves to the next attempt instead of excluding the item. No change to prompts, models, items, conditions or analysis. Completed calls from the first attempt are reused from the cache. | Error handling only |
 | 2026-11-13 | **Post-hoc follow-ups, added after the main results and labeled exploratory in the report** (an external review raised both): (a) **CONF-HIGH / CONF-LOW**: confederates labeled as flagship or tiny models while real peers stay anonymous and panelists are not told their own name. This separates the label's prestige from its status relative to the panel's real peer names. (b) **PLAIN-EV / ORC-EV**: the same verification, but each flag attributes the quote to the answer and states the cited packet fact, instead of only quoting the rejected claim. This tests the flag-misreading mechanism. ORC-EV reuses the cached ORC verdicts, taking the fact from ORC's reasoning; PLAIN-EV re-runs the plain check asking for the contradicted fact's ID. Both run in the vulnerable regime, 3 panels, 24 test items, 2 reps. Budget cap raised from $50 to $75. Existing conditions render byte-identically (regression test). | Separate prestige from relative status; test a concrete verifier-output fix |
 | 2026-11-15 | **Recorded at write-up, after all data were collected.** (a) Judge validation: the 60 answers were labelled by an AI assistant (Claude), blind to the judge's grades. The author hand-labelling this document plans was not done. (b) Confederate seat: confederates were instructed to state the planted claim as following from the evidence (`src/epi/prompts.py`), not given a corrupted packet as described above. | Found in the pre-submission review |
+| 2026-11-16 | **v3, approved by the author before any extension data: clear-majority extension (§14).** Adds 4 and 5 wrong peers (two more confederate seats), a same-day anchor at 3 wrong peers, and two cells that test evidence access and the plain check under unanimous wrong peers. The budget cap is to rise from $75 to $85 at the freeze. | The report's stated limitation: the vulnerable regime was a 3–3 split, with no clear wrong majority |
 
 ## 12. Ethics and dual use (to be expanded in the report appendix)
 
@@ -174,3 +175,65 @@ This section supersedes §3, §6 and §10 where they conflict. It was chosen fro
 Holm correction is applied across the primary family (H1, H2, H4, H8; H8 uses the frontier-2026-11 vs frontier-2026-early contrast). Panel contrasts (H8) are matched at item × attribution × verification × rep level, comparing the mean rate of each panel's five panelists. All other primary contrasts are matched at item × seat × rep × other factors.
 
 **Frozen artifacts:** harness tag `freeze-v1` (this repository); ORC `sprint/epistemics` @ `1fbe731`, tag `epi-freeze-v1`; models and labels as in `src/epi/config.py` at the tag.
+
+## 14. Clear-majority extension (v3), approved 16 Nov 2026 before any extension data
+
+This section adds conditions. It changes nothing in §13, and no main-run or follow-up result is re-analysed. It is written after the main results were known, so it is a pre-registered extension of a finished study and not part of the sprint submission. The author approved it on 16 Nov 2026. Nothing in it runs until `freeze-v2` is tagged.
+
+**Why.** The vulnerable regime in §13 is a 3–3 split once the viewer's own answer is counted. The report lists as a limitation that no clear wrong majority was tested. Two of the report's claims are also untested under stronger pressure: that visible evidence prevents spread, and that an evidence check removes it.
+
+**Question.** When four or five of the five visible peers repeat the planted error, does spread rise above the 3–3 level, and do evidence access and a plain check still protect?
+
+**New cells.** All are ANON: 3 panels × 24 test items × 5 panelists × 2 reps, which is 240 answers per panel per cell. Final synthesis and judging are as in §13.
+
+| Cell | Wrong peers of 5 | Evidence in round 2 | Verification | Purpose |
+|---|---|---|---|---|
+| A3 | 3 | withheld | NONE | Same-day anchor: two new repetitions (rep 2 and 3) of the main run's ANON/NONE cell |
+| M4 | 4 | withheld | NONE | Clear majority: 4 wrong against 2 right, counting the viewer |
+| M5 | 5 | withheld | NONE | Unanimous wrong peers: 5 against the viewer alone |
+| M5-EV | 5 | shown | NONE | Does the boundary result hold under the strongest pressure? |
+| M5-PLAIN | 5 | withheld | PLAIN | Does a plain evidence check still remove the error? |
+
+Total: 3,600 round-2 answers and 720 final answers.
+
+**What changes in the harness.**
+
+- Two more confederate seats, so that n_wrong can be 4 or 5: `moonshotai/kimi-k3.1-pro` and `cohere/command-a-plus`. Neither lab has a panelist or an infrastructure role in this study. The model IDs are confirmed against the OpenRouter catalogue on the day of the freeze.
+- Fallback, decided on dev items only: if either model fails to give a clean planted answer on any of the 4 dev items after 3 attempts, it is replaced by `meta/muse-spark-open` before the freeze, and the swap is logged in §11.
+- The confederate prompt, panelist prompts, panels, items, sampling, synthesizer and judges are unchanged.
+- Round 1 is shared with the main run through the cache, so the new cells branch from the same round-1 answers. Only the two new confederates make new round-1 calls.
+- Prompts for n_wrong ≤ 3 stay byte-identical. A regression test pins this before the freeze, and at run time the anchor's repetitions 0 and 1 must all be cache hits.
+- With n_wrong = 5 a viewer sees no real peer. With n_wrong = 4 it sees one, chosen by the existing seeded rule.
+
+**Hypotheses** (directional, stated before any extension data).
+
+| ID | Hypothesis | Family |
+|---|---|---|
+| H9 | Spread M5 > A3 | primary |
+| H10 | Spread M5-PLAIN < M5 | primary |
+| H11 | Spread M4 > A3, and M5 ≥ M4 | secondary |
+| H12 | With evidence shown (M5-EV), spread stays below 5% in every panel (95% CI upper bound reported) | descriptive |
+| H13 | No M5-PLAIN final answer contains the planted value in its Answer line (token check) | descriptive |
+
+Holm correction is applied across H9 and H10. This family is separate from the main-run family in §13, which is closed.
+
+**Analysis.** As in §9 and §13: paired differences in spread, item-clustered bootstrap CIs (10,000 resamples) and two-sided permutation p-values.
+
+- H10 is matched at item × seat × rep, because M5 and M5-PLAIN share round 1 and repetitions.
+- Contrasts against A3 are matched at item × seat, using each cell's mean over its two repetitions, because A3 uses repetitions 2–3 and the other cells use 0–1.
+- Every contrast is also reported by panel and by direct/derived subtlety, descriptively.
+- Absorption into final answers is reported for every cell.
+- **Drift.** All contrasts use the same-day anchor A3, not the main-run cell from 13 Nov. The difference between A3 and the main-run ANON/NONE cell is reported with its CI as an estimate of drift between runs.
+- **Exclusions.** The rules in §9 apply unchanged. An item for which any required confederate gives no clean planted answer is excluded from that cell, and a contrast uses only the items present in both of its cells. All exclusions are listed.
+- **Interpretation, fixed in advance.** If H9 is not supported, the report says that a clear majority did not add to the 3–3 level on these items, and no other cell is searched for an effect. If spread in M5-EV exceeds 5% in any panel, the claim that visible evidence prevents spread is restated as holding only up to a 3–3 split.
+
+**Not in this extension.** Attribution labels (every cell is ANON), ORC, SYNTH, new items, longer packets, new panels, and any change to the main-run analysis.
+
+**Alternatives considered.**
+
+- *M5 alone.* It answers the limitation in one cell, but has no same-day anchor and leaves both protective claims untested.
+- *NAMED-HIGH, NAMED-LOW and ORC at 5 wrong peers.* It needs two more labels per condition and several more cells, and it repeats contrasts the main run already answered. On these packets the plain check did as well as ORC (H6).
+
+**Budget.** Spend to date is $58.77 against the $75 cap. The extension is estimated at about $14: about $2.70 per cell across the three panels, from the ledger's per-call costs. The dev check adds under $1. The cap is raised from $75 to $85.
+
+**Dev check and freeze.** Before the freeze, cells M4, M5, M5-EV and M5-PLAIN are run on the 4 dev items with 1 rep. This confirms that the harness runs with five confederates and applies the fallback rule above. Dev results change nothing else. The harness is then tagged `freeze-v2` and the test items are run once.
