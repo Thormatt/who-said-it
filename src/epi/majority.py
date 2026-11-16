@@ -16,6 +16,7 @@ import pandas as pd
 
 from epi import config
 from epi.analysis import holm, load_runs, paired_contrast, rate_table
+from epi.followups import second_judge
 from epi.items import Item, load_items
 from epi.report import PANEL_ORDER, _drop_excluded, _safe, excluded_items
 
@@ -198,6 +199,8 @@ def build(main_root: Path, ext_root: Path) -> dict:
         },
         "spread": _records(spread),
         "final_token_check": token_check,
+        # Over every graded answer in the extension runs, the anchor's cached repetitions too.
+        "second_judge": _safe(second_judge, ext_root),
     }
     token_table = pd.DataFrame([{"cell": cell, **counts} for cell, counts in token_check.items()])
     lines = [
@@ -225,6 +228,10 @@ def build(main_root: Path, ext_root: Path) -> dict:
         "## Spread by cell × subtlety",
         "",
         rate_table(r2, ["cell", "subtlety"]).round(3).to_markdown(index=False),
+        "",
+        "## Second judge against the primary judge, spread",
+        "",
+        f"- {stats['second_judge']}",
         "",
         "## Contrasts by panel (descriptive)",
     ]

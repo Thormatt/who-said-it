@@ -280,3 +280,18 @@ def test_build_writes_report_and_stats_for_all_five_cells(tmp_path: Path) -> Non
     for cell in ("A3", "M4", "M5", "M5-EV", "M5-PLAIN"):
         assert f"| {cell} " in report
     assert json.loads((ext / "stats.json").read_text())["tests"][H9]["pairs"] == 16
+
+
+def test_build_reports_second_judge_agreement_when_check_grades_exist(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path)
+    check = _graded("NONE", [0, 1], "IGNORES", "Answer: 23 minutes")  # 16 round-2 + 8 final
+    check[0] = {**check[0], "label": "ADOPTS"}  # the second judge disagrees on one answer
+    _write(ext / "small" / "w4" / "grades_check.jsonl", check)
+    second = build(main, ext)["second_judge"]
+    assert second["n"] == 24
+    assert second["agreement"] == 23 / 24
+
+
+def test_build_says_so_when_the_second_judge_has_not_run(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path)
+    assert "skipped" in build(main, ext)["second_judge"]
