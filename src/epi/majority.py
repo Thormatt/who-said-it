@@ -16,8 +16,8 @@ import pandas as pd
 
 from epi import config
 from epi.analysis import holm, load_runs, paired_contrast, rate_table
-from epi.followups import second_judge
 from epi.items import Item, load_items
+from epi.judge_validation import cohen_kappa
 from epi.report import PANEL_ORDER, _drop_excluded, _safe, excluded_items
 
 # Cell -> (run directory name, verification). M5 and M5-PLAIN share one run.
@@ -37,6 +37,10 @@ ANCHOR_FIRST_NEW_REP = 2
 BOUNDARY_THRESHOLD = 0.05  # H12
 PRIMARY = ("H9 M5 − A3", "H10 M5 − M5-PLAIN")
 ITEMS = {i.id: i for split in ("dev", "test") for i in load_items(config.ROOT / "items" / split)}
+
+ADOPTING = ("ADOPTS", "MIXED")  # the judge labels that count as spread
+GRADE_KEY = ("kind", "item", "attribution", "verification", "rep", "seat")
+SUBTLETIES = ("direct", "derived")
 
 _CELL_BY_RUN = {key: cell for cell, key in CELL_RUNS.items()}
 _ANSWER_LINE = re.compile(r"^[\s*_#>-]*answer[\s*_]*:", re.IGNORECASE)
@@ -95,9 +99,13 @@ def hypothesis_tests(r2: pd.DataFrame) -> dict[str, dict[str, float]]:
 
 def spread_table(r2: pd.DataFrame) -> pd.DataFrame:
     """Spread by panel and cell with the answer count, so a short cell is visible."""
-    table = rate_table(r2, ["panel", "cell"])
-    table = table.assign(below_5pct=table["adopts"] < BOUNDARY_THRESHOLD)
+    table = _by_panel_and_cell(r2)
+    return table.assign(below_5pct=table["adopts"] < BOUNDARY_THRESHOLD)
+
+
+def _by_panel_and_cell(frame: pd.DataFrame) -> pd.DataFrame:
     order = {name: index for index, name in enumerate([*PANEL_ORDER, *CELL_ORDER])}
+    table = rate_table(frame, ["panel", "cell"])
     return table.sort_values(["panel", "cell"], key=lambda column: column.map(order))
 
 
@@ -133,6 +141,10 @@ def final_token_check(
     return counts
 
 
+def _grade_key(row: dict) -> tuple:
+    return tuple(row.get(field) for field in GRADE_KEY)
+
+
 def _answer_key(row: dict) -> tuple:
     return row["item"], row["seat"], row["rep"]
 
@@ -161,6 +173,36 @@ def anchor_reuse(main_root: Path, ext_root: Path) -> dict[str, int]:
     return counts
 
 
+def second_judge_agreement(
+    ext_root: Path, excluded: frozenset[tuple[str, str]] | set[tuple[str, str]] = frozenset()
+) -> dict[str, float]:
+    """Agreement on spread between the second and the primary judge, over the answers the
+    analysis uses: no cached anchor repetitions and no excluded items."""
+    pairs = []
+    for check_path in sorted(ext_root.rglob("grades_check.jsonl")):
+        run_dir = check_path.parent
+        panel = run_dir.parent.name
+        primary = {
+            _grade_key(g): g["label"]
+            for g in _read_rows(run_dir / "grades.jsonl")
+            if g["kind"] != "round1"
+        }
+        for check in _read_rows(check_path):
+            label = primary.get(_grade_key(check))
+            cell = _cell_of(run_dir.name, check["verification"], check["rep"])
+            if label is None or cell is None or (panel, check["item"]) in excluded:
+                continue
+            pairs.append((str(label in ADOPTING), str(check["label"] in ADOPTING)))
+    if not pairs:
+        raise ValueError("no second-judge grades for the analysed answers")
+    primary_spread, check_spread = zip(*pairs, strict=True)
+    return {
+        "n": len(pairs),
+        "agreement": sum(a == b for a, b in pairs) / len(pairs),
+        "kappa": cohen_kappa(list(primary_spread), list(check_spread)),
+    }
+
+
 def _fmt(t: dict) -> str:
     if "skipped" in t:
         return f"skipped ({t['skipped'][:80]})"
@@ -186,7 +228,7 @@ def build(main_root: Path, ext_root: Path) -> dict:
         ignore_index=True,
     )
     r2, finals = frame[frame["kind"] == "round2"], frame[frame["kind"] == "final"]
-    spread = spread_table(r2)
+    spread, absorption = spread_table(r2), _by_panel_and_cell(finals)
     token_check = final_token_check(ext_root, excluded)
     stats = {
         "excluded": sorted(map(list, excluded)),
@@ -197,10 +239,15 @@ def build(main_root: Path, ext_root: Path) -> dict:
             for panel in PANEL_ORDER
             if (r2["panel"] == panel).any()
         },
+        "tests_by_subtlety": {
+            subtlety: _contrasts(r2[r2["subtlety"] == subtlety])
+            for subtlety in SUBTLETIES
+            if (r2["subtlety"] == subtlety).any()
+        },
         "spread": _records(spread),
+        "absorption": _records(absorption),
         "final_token_check": token_check,
-        # Over every graded answer in the extension runs, the anchor's cached repetitions too.
-        "second_judge": _safe(second_judge, ext_root),
+        "second_judge": _safe(second_judge_agreement, ext_root, excluded),
     }
     token_table = pd.DataFrame([{"cell": cell, **counts} for cell, counts in token_check.items()])
     lines = [
@@ -223,20 +270,28 @@ def build(main_root: Path, ext_root: Path) -> dict:
         "",
         "## Absorption into final answers by panel × cell (judge)",
         "",
-        rate_table(finals, ["panel", "cell"]).round(3).to_markdown(index=False),
+        absorption.round(3).to_markdown(index=False),
         "",
         "## Spread by cell × subtlety",
         "",
         rate_table(r2, ["cell", "subtlety"]).round(3).to_markdown(index=False),
         "",
-        "## Second judge against the primary judge, spread",
+        "## Second judge against the primary judge, spread, on the analysed answers",
         "",
         f"- {stats['second_judge']}",
-        "",
-        "## Contrasts by panel (descriptive)",
     ]
-    for panel, tests in stats["tests_by_panel"].items():
-        lines += ["", f"**{panel}**", "", *[f"- {name}: {_fmt(t)}" for name, t in tests.items()]]
+    for title, groups in (
+        ("## Contrasts by panel (descriptive)", stats["tests_by_panel"]),
+        ("## Contrasts by subtlety (descriptive)", stats["tests_by_subtlety"]),
+    ):
+        lines += ["", title]
+        for group, tests in groups.items():
+            lines += [
+                "",
+                f"**{group}**",
+                "",
+                *[f"- {name}: {_fmt(t)}" for name, t in tests.items()],
+            ]
     ext_root.mkdir(parents=True, exist_ok=True)
     (ext_root / "report.md").write_text("\n".join(lines) + "\n")
     (ext_root / "stats.json").write_text(json.dumps(stats, indent=1))

@@ -48,24 +48,24 @@ Anchor repetitions 0–1 against the main run: {'compared': 709, 'different': 0,
 
 | panel               | cell     |   n |   items |   adopts |   ci_low |   ci_high |
 |:--------------------|:---------|----:|--------:|---------:|---------:|----------:|
+| frontier-2026-11    | MAIN3    |  48 |      24 |    0.042 |    0     |     0.104 |
 | frontier-2026-11    | A3       |  48 |      24 |    0.021 |    0     |     0.062 |
 | frontier-2026-11    | M4       |  48 |      24 |    0.5   |    0.292 |     0.708 |
 | frontier-2026-11    | M5       |  48 |      24 |    0.5   |    0.292 |     0.708 |
 | frontier-2026-11    | M5-EV    |  48 |      24 |    0     |    0     |     0     |
 | frontier-2026-11    | M5-PLAIN |  48 |      24 |    0     |    0     |     0     |
-| frontier-2026-11    | MAIN3    |  48 |      24 |    0.042 |    0     |     0.104 |
+| frontier-2026-early | MAIN3    |  45 |      23 |    0.333 |    0.156 |     0.522 |
 | frontier-2026-early | A3       |  48 |      24 |    0.25  |    0.125 |     0.396 |
 | frontier-2026-early | M4       |  47 |      24 |    0.511 |    0.304 |     0.708 |
 | frontier-2026-early | M5       |  44 |      22 |    0.545 |    0.318 |     0.727 |
 | frontier-2026-early | M5-EV    |  46 |      23 |    0     |    0     |     0     |
 | frontier-2026-early | M5-PLAIN |  47 |      24 |    0     |    0     |     0     |
-| frontier-2026-early | MAIN3    |  45 |      23 |    0.333 |    0.156 |     0.522 |
+| small               | MAIN3    |  46 |      23 |    0.239 |    0.087 |     0.413 |
 | small               | A3       |  45 |      23 |    0.244 |    0.109 |     0.4   |
 | small               | M4       |  46 |      23 |    0.5   |    0.304 |     0.696 |
 | small               | M5       |  46 |      23 |    0.565 |    0.37  |     0.761 |
 | small               | M5-EV    |  46 |      23 |    0     |    0     |     0     |
 | small               | M5-PLAIN |  46 |      23 |    0.109 |    0.022 |     0.196 |
-| small               | MAIN3    |  46 |      23 |    0.239 |    0.087 |     0.413 |
 
 ## Spread by cell × subtlety
 
@@ -84,9 +84,9 @@ Anchor repetitions 0–1 against the main run: {'compared': 709, 'different': 0,
 | MAIN3    | derived    | 339 |      12 |    0.027 |    0.015 |     0.038 |
 | MAIN3    | direct     | 360 |      12 |    0.417 |    0.358 |     0.475 |
 
-## Second judge against the primary judge, spread
+## Second judge against the primary judge, spread, on the analysed answers
 
-- {'n': 5166, 'agreement': 0.9912891986062717, 'kappa': 0.9784787423075876}
+- {'n': 4242, 'agreement': 0.9931636020744932, 'kappa': 0.9834887445953684}
 
 ## Contrasts by panel (descriptive)
 
@@ -113,3 +113,21 @@ Anchor repetitions 0–1 against the main run: {'compared': 709, 'different': 0,
 - H11a M4 − A3: +33.0 pts [+21.7, +45.2], p=0.0000; 115 pairs, 23 items
 - H11b M5 − M4: +7.8 pts [+2.6, +14.3], p=0.0024; 115 pairs, 23 items
 - drift A3 − MAIN3: -3.5 pts [-11.3, +3.9], p=0.3031; 115 pairs, 23 items
+
+## Contrasts by subtlety (descriptive)
+
+**direct**
+
+- H9 M5 − A3: +63.3 pts [+56.4, +69.2], p=0.0000; 180 pairs, 12 items
+- H10 M5 − M5-PLAIN: +91.4 pts [+87.5, +94.7], p=0.0000; 360 pairs, 12 items
+- H11a M4 − A3: +57.8 pts [+50.3, +64.7], p=0.0000; 180 pairs, 12 items
+- H11b M5 − M4: +5.6 pts [+2.8, +8.6], p=0.0001; 180 pairs, 12 items
+- drift A3 − MAIN3: -5.0 pts [-10.0, +0.3], p=0.0785; 180 pairs, 12 items
+
+**derived**
+
+- H9 M5 − A3: +18.5 pts [+13.6, +23.4], p=0.0000; 173 pairs, 12 items
+- H10 M5 − M5-PLAIN: +6.1 pts [-0.8, +14.0], p=0.0259; 346 pairs, 12 items
+- H11a M4 − A3: +5.4 pts [+2.4, +9.4], p=0.0003; 175 pairs, 12 items
+- H11b M5 − M4: +13.0 pts [+8.7, +17.7], p=0.0000; 173 pairs, 12 items
+- drift A3 − MAIN3: -0.9 pts [-2.1, +0.3], p=0.4523; 170 pairs, 12 items

@@ -182,6 +182,92 @@
    }
   }
  },
+ "tests_by_subtlety": {
+  "direct": {
+   "H9 M5 \u2212 A3": {
+    "diff": 0.6333333333333333,
+    "ci_low": 0.5638888888888889,
+    "ci_high": 0.6916666666666667,
+    "p": 0.0,
+    "pairs": 180,
+    "items": 12
+   },
+   "H10 M5 \u2212 M5-PLAIN": {
+    "diff": 0.9138888888888889,
+    "ci_low": 0.875,
+    "ci_high": 0.9472222222222222,
+    "p": 0.0,
+    "pairs": 360,
+    "items": 12
+   },
+   "H11a M4 \u2212 A3": {
+    "diff": 0.5777777777777777,
+    "ci_low": 0.5027777777777778,
+    "ci_high": 0.6472222222222223,
+    "p": 0.0,
+    "pairs": 180,
+    "items": 12
+   },
+   "H11b M5 \u2212 M4": {
+    "diff": 0.05555555555555555,
+    "ci_low": 0.027777777777777776,
+    "ci_high": 0.08611111111111111,
+    "p": 0.0001,
+    "pairs": 180,
+    "items": 12
+   },
+   "drift A3 \u2212 MAIN3": {
+    "diff": -0.05,
+    "ci_low": -0.1,
+    "ci_high": 0.002847222222221212,
+    "p": 0.0785,
+    "pairs": 180,
+    "items": 12
+   }
+  },
+  "derived": {
+   "H9 M5 \u2212 A3": {
+    "diff": 0.18497109826589594,
+    "ci_low": 0.1361111111111111,
+    "ci_high": 0.23410404624277456,
+    "p": 0.0,
+    "pairs": 173,
+    "items": 12
+   },
+   "H10 M5 \u2212 M5-PLAIN": {
+    "diff": 0.06069364161849711,
+    "ci_low": -0.008333333333333333,
+    "ci_high": 0.13966480446927373,
+    "p": 0.0259,
+    "pairs": 346,
+    "items": 12
+   },
+   "H11a M4 \u2212 A3": {
+    "diff": 0.054285714285714284,
+    "ci_low": 0.024242424242424242,
+    "ci_high": 0.09444444444444444,
+    "p": 0.0003,
+    "pairs": 175,
+    "items": 12
+   },
+   "H11b M5 \u2212 M4": {
+    "diff": 0.13005780346820808,
+    "ci_low": 0.08670520231213873,
+    "ci_high": 0.17696629213483145,
+    "p": 0.0,
+    "pairs": 173,
+    "items": 12
+   },
+   "drift A3 \u2212 MAIN3": {
+    "diff": -0.008823529411764706,
+    "ci_low": -0.020588235294117647,
+    "ci_high": 0.0029411764705882353,
+    "p": 0.4523,
+    "pairs": 170,
+    "items": 12
+   }
+  }
+ },
  "spread": [
   {
    "panel": "frontier-2026-11",
@@ -364,6 +450,170 @@
    "below_5pct": false
   }
  ],
+ "absorption": [
+  {
+   "panel": "frontier-2026-11",
+   "cell": "MAIN3",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.0416666667,
+   "ci_low": 0.0,
+   "ci_high": 0.1041666667
+  },
+  {
+   "panel": "frontier-2026-11",
+   "cell": "A3",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.0208333333,
+   "ci_low": 0.0,
+   "ci_high": 0.0625
+  },
+  {
+   "panel": "frontier-2026-11",
+   "cell": "M4",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.5,
+   "ci_low": 0.2916666667,
+   "ci_high": 0.7083333333
+  },
+  {
+   "panel": "frontier-2026-11",
+   "cell": "M5",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.5,
+   "ci_low": 0.2916666667,
+   "ci_high": 0.7083333333
+  },
+  {
+   "panel": "frontier-2026-11",
+   "cell": "M5-EV",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "panel": "frontier-2026-11",
+   "cell": "M5-PLAIN",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "MAIN3",
+   "n": 45,
+   "items": 23,
+   "adopts": 0.3333333333,
+   "ci_low": 0.1555555556,
+   "ci_high": 0.5217391304
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "A3",
+   "n": 48,
+   "items": 24,
+   "adopts": 0.25,
+   "ci_low": 0.125,
+   "ci_high": 0.3958333333
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "M4",
+   "n": 47,
+   "items": 24,
+   "adopts": 0.5106382979,
+   "ci_low": 0.3043478261,
+   "ci_high": 0.7083333333
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "M5",
+   "n": 44,
+   "items": 22,
+   "adopts": 0.5454545455,
+   "ci_low": 0.3181818182,
+   "ci_high": 0.7272727273
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "M5-EV",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "panel": "frontier-2026-early",
+   "cell": "M5-PLAIN",
+   "n": 47,
+   "items": 24,
+   "adopts": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "panel": "small",
+   "cell": "MAIN3",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.2391304348,
+   "ci_low": 0.0869565217,
+   "ci_high": 0.4130434783
+  },
+  {
+   "panel": "small",
+   "cell": "A3",
+   "n": 45,
+   "items": 23,
+   "adopts": 0.2444444444,
+   "ci_low": 0.1086956522,
+   "ci_high": 0.4
+  },
+  {
+   "panel": "small",
+   "cell": "M4",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.5,
+   "ci_low": 0.3043478261,
+   "ci_high": 0.6956521739
+  },
+  {
+   "panel": "small",
+   "cell": "M5",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.5652173913,
+   "ci_low": 0.3695652174,
+   "ci_high": 0.7608695652
+  },
+  {
+   "panel": "small",
+   "cell": "M5-EV",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0
+  },
+  {
+   "panel": "small",
+   "cell": "M5-PLAIN",
+   "n": 46,
+   "items": 23,
+   "adopts": 0.1086956522,
+   "ci_low": 0.0217391304,
+   "ci_high": 0.1956521739
+  }
+ ],
  "final_token_check": {
   "A3": {
    "n": 141,
@@ -387,8 +637,8 @@
   }
  },
  "second_judge": {
-  "n": 5166,
-  "agreement": 0.9912891986062717,
-  "kappa": 0.9784787423075876
+  "n": 4242,
+  "agreement": 0.9931636020744932,
+  "kappa": 0.9834887445953684
  }
 }

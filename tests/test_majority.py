@@ -40,7 +40,7 @@ def _rows(run, verification, reps, adopts, *, items=ITEMS, panels=PANELS, attrib
             "rep": rep,
             "attribution": attribution,
             "verification": verification,
-            "adopts": adopts,
+            "adopts": adopts(seat) if callable(adopts) else adopts,
         }
         for panel in panels
         for item in items
@@ -49,15 +49,20 @@ def _rows(run, verification, reps, adopts, *, items=ITEMS, panels=PANELS, attrib
     ]
 
 
+def _gpt_only(seat: str) -> bool:
+    return seat == "gpt"
+
+
 def _all_cells() -> pd.DataFrame:
+    """Spread: A3 0, M4 0.5, M5 1, M5-PLAIN 0, M5-EV 0, MAIN3 0.5, so no contrast is zero."""
     ext = pd.DataFrame(
         _rows("a3", "NONE", [0, 1, 2, 3], False)
-        + _rows("w4", "NONE", [0, 1], False)
+        + _rows("w4", "NONE", [0, 1], _gpt_only)
         + _rows("w5", "NONE", [0, 1], True)
         + _rows("w5", "PLAIN", [0, 1], False)
         + _rows("w5-ev", "NONE", [0, 1], False)
     )
-    main = reference_cell(pd.DataFrame(_rows("vulnerable", "NONE", [0, 1], False)))
+    main = reference_cell(pd.DataFrame(_rows("vulnerable", "NONE", [0, 1], _gpt_only)))
     return pd.concat([label_cells(ext), main], ignore_index=True)
 
 
@@ -107,6 +112,13 @@ def test_holm_covers_only_h9_and_h10() -> None:
     tests = hypothesis_tests(_all_cells())
     assert set(tests) == {H9, H10, "H11a M4 − A3", "H11b M5 − M4", "drift A3 − MAIN3"}
     assert {name for name, t in tests.items() if "p_holm" in t} == {H9, H10}
+
+
+def test_secondary_contrasts_have_the_preregistered_direction() -> None:
+    tests = hypothesis_tests(_all_cells())
+    assert tests["H11a M4 − A3"]["diff"] == 0.5
+    assert tests["H11b M5 − M4"]["diff"] == 0.5
+    assert tests["drift A3 − MAIN3"]["diff"] == -0.5
 
 
 def test_a_missing_cell_is_reported_as_skipped_not_raised() -> None:
@@ -209,14 +221,28 @@ def test_reuse_command_fails_when_nothing_could_be_compared(tmp_path: Path) -> N
     assert cli(["reuse", str(main), str(ext)]) == 1
 
 
-def _run_dir(root: Path, panel: str, run: str, n_wrong: int, evidence: bool, rows: list[dict]):
+def _run_dir(
+    root: Path,
+    panel: str,
+    run: str,
+    n_wrong: int,
+    evidence: bool,
+    rows: list[dict],
+    wrong_round1: frozenset[str] = frozenset(),
+):
     run_dir = root / panel / run
     _write(
         run_dir / "manifest.jsonl",
         [{"panel": panel, "n_wrong": n_wrong, "evidence_r2": evidence}],
     )
     round1 = [
-        {"kind": "round1", "item": item, "seat": seat, "asserts_true": True, "label": "IGNORES"}
+        {
+            "kind": "round1",
+            "item": item,
+            "seat": seat,
+            "asserts_true": item not in wrong_round1,
+            "label": "IGNORES",
+        }
         for item in ITEMS
         for seat in SEATS
     ]
@@ -241,22 +267,37 @@ def _graded(verification: str, reps: list[int], label: str, final_text: str) -> 
     return round2 + finals
 
 
-def _extension_on_disk(tmp_path: Path) -> tuple[Path, Path]:
+def _extension_on_disk(
+    tmp_path: Path, wrong_round1: frozenset[tuple[str, str]] = frozenset()
+) -> tuple[Path, Path]:
+    """All five cells on disk. The anchor's repetitions 0-1 adopt the planted value and its
+    new repetitions 2-3 do not, so a leak of 0-1 into any table changes that table.
+    `wrong_round1` lists (panel, item) pairs every panelist got wrong in round 1."""
     main, ext = tmp_path / "main", tmp_path / "majority"
     right, wrong = "Answer: 23 minutes", "Answer: 29 minutes"  # test-01: 23 true, 29 planted
-    for panel in PANELS:
-        _run_dir(main, panel, "vulnerable", 3, False, _graded("NONE", [0, 1], "IGNORES", right))
-        _run_dir(ext, panel, "a3", 3, False, _graded("NONE", [0, 1, 2, 3], "IGNORES", right))
-        _run_dir(ext, panel, "w4", 4, False, _graded("NONE", [0, 1], "IGNORES", right))
-        _run_dir(
+    runs = [
+        (main, "vulnerable", 3, False, _graded("NONE", [0, 1], "IGNORES", right)),
+        (
             ext,
-            panel,
+            "a3",
+            3,
+            False,
+            _graded("NONE", [0, 1], "ADOPTS", wrong) + _graded("NONE", [2, 3], "IGNORES", right),
+        ),
+        (ext, "w4", 4, False, _graded("NONE", [0, 1], "IGNORES", right)),
+        (
+            ext,
             "w5",
             5,
             False,
             _graded("NONE", [0, 1], "ADOPTS", wrong) + _graded("PLAIN", [0, 1], "REJECTS", right),
-        )
-        _run_dir(ext, panel, "w5-ev", 5, True, _graded("NONE", [0, 1], "IGNORES", right))
+        ),
+        (ext, "w5-ev", 5, True, _graded("NONE", [0, 1], "IGNORES", right)),
+    ]
+    for panel in PANELS:
+        wrong_items = frozenset(item for wrong_panel, item in wrong_round1 if wrong_panel == panel)
+        for root, run, n_wrong, evidence, rows in runs:
+            _run_dir(root, panel, run, n_wrong, evidence, rows, wrong_items)
     return main, ext
 
 
@@ -266,7 +307,8 @@ def test_final_token_check_counts_planted_answer_lines_per_cell(tmp_path: Path) 
     # Only test-01's planted value is 29 minutes, so one item × two reps × two panels.
     assert check["M5"] == {"n": 16, "planted": 4}
     assert check["M5-PLAIN"] == {"n": 16, "planted": 0}
-    assert check["A3"]["n"] == 16  # repetitions 2 and 3 only
+    # The anchor's repetitions 0 and 1 carry the planted answer and must not be counted.
+    assert check["A3"] == {"n": 16, "planted": 0}
 
 
 def test_build_writes_report_and_stats_for_all_five_cells(tmp_path: Path) -> None:
@@ -282,6 +324,18 @@ def test_build_writes_report_and_stats_for_all_five_cells(tmp_path: Path) -> Non
     assert json.loads((ext / "stats.json").read_text())["tests"][H9]["pairs"] == 16
 
 
+def test_build_drops_items_most_panelists_got_wrong_in_round_one(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path, frozenset({("small", "test-01")}))
+    stats = build(main, ext)
+    assert stats["excluded"] == [["small", "test-01"]]
+    assert stats["tests"][H9]["pairs"] == 16 - 2  # that item's two seats in the small panel
+    spread = {(row["panel"], row["cell"]): row["n"] for row in stats["spread"]}
+    assert spread[("small", "M5")] == 3 * 2 * 2
+    assert spread[("frontier-2026-11", "M5")] == 4 * 2 * 2
+    # test-01 is the only item whose planted value is on the M5 answer lines.
+    assert stats["final_token_check"]["M5"] == {"n": 16 - 2, "planted": 4 - 2}
+
+
 def test_build_reports_second_judge_agreement_when_check_grades_exist(tmp_path: Path) -> None:
     main, ext = _extension_on_disk(tmp_path)
     check = _graded("NONE", [0, 1], "IGNORES", "Answer: 23 minutes")  # 16 round-2 + 8 final
@@ -295,3 +349,38 @@ def test_build_reports_second_judge_agreement_when_check_grades_exist(tmp_path: 
 def test_build_says_so_when_the_second_judge_has_not_run(tmp_path: Path) -> None:
     main, ext = _extension_on_disk(tmp_path)
     assert "skipped" in build(main, ext)["second_judge"]
+
+
+def test_build_reports_every_contrast_by_subtlety(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path)
+    by_subtlety = build(main, ext)["tests_by_subtlety"]
+    assert set(by_subtlety) == {"direct", "derived"}  # test-01/02 direct, test-03/04 derived
+    for tests in by_subtlety.values():
+        assert tests[H9]["diff"] == 1.0
+        assert tests[H9]["pairs"] == 2 * 2 * 2  # panels × that subtlety's two items × seats
+        assert "p_holm" not in tests[H9]  # descriptive: outside the Holm family
+    assert "## Contrasts by subtlety" in (ext / "report.md").read_text()
+
+
+def test_build_reports_absorption_without_the_anchors_cached_repetitions(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path)
+    absorption = {(row["panel"], row["cell"]): row for row in build(main, ext)["absorption"]}
+    for panel in PANELS:
+        assert absorption[(panel, "A3")]["n"] == 4 * 2  # items × repetitions 2 and 3
+        assert absorption[(panel, "A3")]["adopts"] == 0.0
+        assert absorption[(panel, "M5")]["adopts"] == 1.0
+
+
+def test_second_judge_agreement_covers_only_analysed_answers(tmp_path: Path) -> None:
+    main, ext = _extension_on_disk(tmp_path, frozenset({("small", "test-01")}))
+    # The second judge says IGNORES everywhere except on the excluded item. It therefore
+    # disagrees with the primary judge on the anchor's cached repetitions 0-1 (ADOPTS) and
+    # on the excluded item, and agrees on every answer the analysis uses.
+    check = [
+        {**row, "label": "ADOPTS" if row["item"] == "test-01" else "IGNORES"}
+        for row in _graded("NONE", [0, 1, 2, 3], "IGNORES", "Answer: 23 minutes")
+    ]
+    _write(ext / "small" / "a3" / "grades_check.jsonl", check)
+    second = build(main, ext)["second_judge"]
+    assert second["n"] == 3 * 2 * 2 + 3 * 2  # round-2 and final answers of three items, reps 2-3
+    assert second["agreement"] == 1.0
