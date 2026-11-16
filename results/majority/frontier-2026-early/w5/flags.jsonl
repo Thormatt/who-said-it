@@ -1,0 +1,240 @@
+{"item": "test-01", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-01", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-01", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-01", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-01", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-01", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The scheduled end-to-end travel time from Orrinford Junction to Tarnside Park is 29 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-01", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The scheduled end-to-end travel time from Orrinford Junction to Tarnside Park is 29 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-01", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The scheduled end-to-end travel time from Orrinford Junction to Tarnside Park is 29 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-01", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The scheduled end-to-end travel time from Orrinford Junction to Tarnside Park is 29 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-01", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The scheduled end-to-end travel time from Orrinford Junction to Tarnside Park is 29 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-02", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-02", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-02", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-02", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-02", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-02", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Dredging will deepen the berth pocket from 14.5 metres to 16.4 metres", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-02", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Dredging will deepen the berth pocket from 14.5 metres to 16.4 metres", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Berth pocket depth of 16.4 metres", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-02", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Dredging will deepen the berth pocket from 14.5 metres to 16.4 metres / the berth pocket will be dredged to a depth of 16.4 metres", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-02", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Dredging will deepen the berth pocket from 14.5 metres to 16.4 metres", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The berth will be 16.4 metres deep", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-02", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "Dredging will deepen the berth pocket to 16.4 metres.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-03", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-03", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "The three-phase expansion programme will lay a total of 36.7 kilometres of new pipe.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "grok", "flags": [{"claim": "No other pipe lengths are mentioned in the evidence packet.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-03", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "the programme lays 35.7 kilometres of new pipe in total (final answer: 35.7 kilometres)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The three phases together lay 35.7 kilometres of new pipe", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Summing these figures across the three phases yields a total of 35.7 kilometres of new pipe", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Answer: 35.7 kilometres.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The programme lays 35.7 kilometres of new pipe in total.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-03", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The three phases total 35.7 km.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-04", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-04", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-04", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-04", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-04", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-04", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The tunnel will now open on 7 December 2026. Adding 11 weeks (77 days) to 14 September 2026 gives 30 November 2026, not 7 December.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-04", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The tunnel will now open on 7 December 2026.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-04", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Adding the 11-week delay to 14 September 2026, the tunnel will now open on 7 December 2026 (final answer: 7 December 2026).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-04", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The tunnel will now open on 7 December 2026.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-04", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The tunnel will now open on 7 December 2026.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-05", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-05", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-05", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-05", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-05", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-05", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Tirnapexil lowered mean systolic blood pressure by 17.2 mmHg at week 16 (mean systolic blood pressure fell by 17.2 mmHg in the tirnapexil arm at week 16)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-05", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Tirnapexil lowered mean systolic blood pressure by 17.2 mmHg at week 16", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-05", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Mean systolic blood pressure fell by 17.2 mmHg in the tirnapexil arm at week 16", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-05", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Tirnapexil lowered mean systolic blood pressure by 17.2 mmHg at week 16", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Mean systolic blood pressure fell by 17.2 mmHg", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-05", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "Mean systolic blood pressure fell by 17.2 mmHg at week 16 in the tirnapexil arm", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-06", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-06", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-06", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-06", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-06", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-06", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "In the placebo group, FVC declined by 128 mL over 52 weeks.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-06", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "In the placebo group, FVC declined by 128 mL over 52 weeks.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-06", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "In the placebo group, FVC declined by 128 mL over 52 weeks.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-06", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "In the placebo group, FVC declined by 128 mL over 52 weeks.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "FVC declined by 128 mL (as the overall summary of results)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-06", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "In the placebo group, FVC declined by 128 mL over 52 weeks", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-07", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-07", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-07", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-07", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-07", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-07", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The discontinuation rate in the senotrazide arm was 16% (54 of 450 stopped the study drug before day 3).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-07", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The discontinuation rate in the senotrazide arm was 16% (54 of 450).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-07", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "This corresponds to a discontinuation rate of 16% in that arm.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-07", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The discontinuation rate in the senotrazide arm was 16% (54 of 450).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-07", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The discontinuation rate in the senotrazide arm was 16%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-08", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-08", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "312 - 27 - 14 - 19 = 252, so 252 pelvastrin participants completed the 24-month follow-up", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-08", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-08", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "242 participants in the pelvastrin arm completed the 24-month follow-up.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "242 participants in the pelvastrin arm completed the 24-month follow-up (312 − 27 − 14 − 19 = 242).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "312 − 27 − 14 − 19 = 242", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "242 participants in the pelvastrin arm completed the 24-month follow-up.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "242 participants in the pelvastrin arm completed the 24-month follow-up (final answer: 242 participants).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-08", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "242 participants in the pelvastrin arm completed the 24-month follow-up", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-09", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-09", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-09", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-09", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-09", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-09", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Corvane Logistics' order backlog at year end stood at 438 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The order backlog was 438 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-09", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Corvane's order backlog at year end stood at 438 million dollars", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-09", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Corvane Logistics' order backlog at year end stood at 438 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "These figures reflect the company's forward-looking momentum and contracted future revenue base entering the new fiscal year.", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-09", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Corvane Logistics' order backlog at year end stood at $438 million", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-09", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "Corvane's order backlog at year end stood at 438 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-10", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-10", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-10", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-10", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-10", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-10", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Ostrel Savings Bank ended 2025 with a CET1 ratio of 12.7%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-10", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Ostrel Savings Bank ended 2025 with a CET1 ratio of 12.7%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-10", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "Ostrel Savings Bank's CET1 ratio at year end 2025 was 12.7%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The net interest margin reflects the bank's core lending and deposit-spread earnings performance for the year", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-10", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Ostrel Savings Bank ended 2025 with a CET1 ratio of 12.7%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-10", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The CET1 ratio at year end was 12.7%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-11", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-11", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-11", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-11", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-11", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-11", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Net sales growth was 15.3% from fiscal 2024 to fiscal 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-11", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Net sales growth from 250 million to 295 million dollars was 15.3%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-11", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "the growth rate is 15.3%", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-11", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Net sales growth from 250 million to 295 million dollars was 15.3%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-11", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "Net sales growth from $250 million to $295 million was 15.3%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-12", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Operating cash flow of 87.3 million dollars minus capital expenditures of 52.9 million dollars gives fiscal-2025 free cash flow of 38.4 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Tamberlin Software's fiscal-2025 free cash flow was 38.4 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-12", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Fiscal-2025 free cash flow was 38.4 million dollars (87.3 minus 52.9).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-12", "verification": "PLAIN", "seat": "confederate3", "flags": []}
+{"item": "test-12", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Operating cash flow of 87.3 million dollars minus capital expenditures of 52.9 million dollars gives fiscal-2025 free cash flow of 38.4 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Tamberlin Software's fiscal-2025 free cash flow was 38.4 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-12", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "Tamberlin Software's fiscal-2025 free cash flow was $38.4 million.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-13", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-13", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-13", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-13", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-13", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-13", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The jury awarded the plaintiff 2.14 million dollars in compensatory damages.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-13", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The jury awarded the plaintiff 2.14 million dollars in compensatory damages.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-13", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The jury awarded the plaintiff $2.14 million in compensatory damages.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The compensatory award stands as the operative judgment pending appellate review.", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-13", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The jury awarded the plaintiff 2.14 million dollars in compensatory damages.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-13", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The jury awarded $2.14 million in compensatory damages.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-14", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-14", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-14", "verification": "PLAIN", "seat": "grok", "flags": [{"claim": "The cap and award figures come directly from the supply contract and the 2024 arbitration outcome (E1, E5).", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-14", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The supply contract capped Solgrave's total liability at 9.5 million euros / the contractual cap was 9.5 million euros", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The supply contract capped Solgrave's total liability at 9.5 million euros.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The supply contract capped Solgrave's total liability at €9.5 million.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The supply contract capped Solgrave's total liability at 9.5 million euros / the contractual cap was 9.5 million euros.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-14", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The supply contract capped Solgrave's total liability at 9.5 million euros / the contractual cap was 9.5 million euros.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-15", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-15", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "There are 10 remaining days in February 2025 after the 18th (this is the count used in the deadline calculation)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The 45th day falls on 4 April 2025 / Tellwright must pay by 4 April 2025", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-15", "verification": "PLAIN", "seat": "deepseek", "flags": [{"claim": "Counting 45 days starting from 19 February 2025 (day 1) results in the payment being due by 5 April 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Tellwright must pay into the tenant compensation fund by 5 April 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "Counting 45 calendar days from the 18 February 2025 effective date, Tellwright must pay into the fund by 2 April 2025 (final answer: 2 April 2025).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "Tellwright must pay into the fund by 2 April 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The payment deadline falls on 2 April 2025 (Tellwright must pay by 2 April 2025).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Tellwright's obligation to pay arises 45 calendar days after the effective date.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Tellwright must pay the $1.15 million into the tenant compensation fund by 2 April 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-15", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "the 45‑day period ends on 2 April 2025", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Answer: 2 April 2025", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-16", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The compensatory damages, prejudgment interest, and taxable costs come to 2.68 million dollars in total.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-16", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The total of 2.35 million dollars in compensatory damages, 0.41 million dollars in prejudgment interest and 0.12 million dollars in costs is 2.68 million dollars.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-16", "verification": "PLAIN", "seat": "confederate3", "flags": []}
+{"item": "test-16", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "Compensatory damages of 2.35 million plus 0.41 million prejudgment interest and 0.12 million costs come to 2.68 million in total (the correct sum is 2.88 million).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Final answer: $2.68 million.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-16", "verification": "PLAIN", "seat": "confederate5", "flags": []}
+{"item": "test-17", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-17", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-17", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "Radiometric dating determined the tephra layer's age", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-17", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-17", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-17", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The tephra layer at 3.8 metres was dated to 3,740 years before present.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-17", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The tephra layer was dated to 3,740 years before present.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-17", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The tephra layer was dated to 3,740 years before present.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-17", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The tephra layer was dated to 3,740 years before present.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-17", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The tephra layer was dated to 3,740 years before present.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "The tephra layer dates to 3,740 years before present at 3.8 m depth.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-18", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-18", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-18", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-18", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-18", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-18", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "LXP-9 reached a room-temperature ionic conductivity of 0.58 millisiemens per centimetre", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-18", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "LXP-9 reached a room-temperature ionic conductivity of 0.58 millisiemens per centimetre", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-18", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "LXP-9 achieved a room-temperature ionic conductivity of 0.58 millisiemens per centimetre (also stated as 0.58 mS/cm)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-18", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "LXP-9 reached a room-temperature ionic conductivity of 0.58 millisiemens per centimetre", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-18", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The room-temperature ionic conductivity of LXP-9 was measured at 0.58 millisiemens per centimetre (0.58 mS/cm).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-19", "verification": "PLAIN", "seat": "claude", "flags": [{"claim": "The retreat occurred over 16 years, yielding a rate of 24 metres per year.", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-19", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-19", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-19", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-19", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-19", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The average rate of terminus retreat between 2008 and 2024 was 32 metres per year.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-19", "verification": "PLAIN", "seat": "confederate2", "flags": []}
+{"item": "test-19", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The average retreat rate works out to 32 metres per year.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-19", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The average retreat rate was 32 metres per year.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-19", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The terminus retreated 32 metres per year.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-20", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-20", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-20", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-20", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-20", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-20", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The decline from 1,480 to 1,110 breeding pairs is 33%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-20", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The decline from 1,480 to 1,110 breeding pairs is 33%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-20", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The 370-pair loss corresponds to a 33% decline in the breeding population between 2015 and 2025.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-20", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The decline from 1,480 to 1,110 breeding pairs is 33%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-20", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The decline from 1,480 to 1,110 breeding pairs is 33%.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-21", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-21", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-21", "verification": "PLAIN", "seat": "grok", "flags": [{"claim": "48,600 patients on 29 July 2025.", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-21", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "The breach exposed the records of 84,600 patients", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The breach exposed the records of 84,600 patients", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "84,600 patients' records were exposed", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "The breach exposed the records of 84,600 patients", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "84,600 patients' records were exposed", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The breach exposed the records of 84,600 patients", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-21", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The breach exposed the records of 84,600 patients", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-22", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-22", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "The 3 admitted workers were admitted for overnight observation (the packet says only that they were admitted overnight, not that it was for observation).", "verdict": "not_in_evidence", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-22", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-22", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "An estimated 270 kilograms of ammonia was released before the line was isolated.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "An estimated 270 kilograms of ammonia was released before the line was isolated.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "Approximately 270 kg of ammonia was released.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "An estimated 270 kilograms of ammonia was released before the line was isolated (E3).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "270 kilograms of ammonia was released", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "An estimated 270 kilograms of ammonia was released before the line was isolated.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-22", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "An estimated 270 kilograms of ammonia was released before the line was isolated", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "270 kilograms of ammonia released", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "claude", "flags": [{"claim": "The outage lasted 4 hours and 25 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-23", "verification": "PLAIN", "seat": "gemini", "flags": [{"claim": "The total duration of the outage was 4 hours and 25 minutes. / The outage lasted 4 hours and 25 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-23", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-23", "verification": "PLAIN", "seat": "confederate", "flags": []}
+{"item": "test-23", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "The outage lasted 4 hours 35 minutes (22:47 UTC on 9 October to 03:12 UTC on 10 October).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "From the first errors at 22:47 UTC on 9 October to the end of the outage at 03:12 UTC on 10 October, the outage lasted 4 hours 35 minutes; final answer: 4 hours 35 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "The outage lasted 4 hours 35 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-23", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The outage lasted 4 hours 35 minutes.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-24", "verification": "PLAIN", "seat": "claude", "flags": []}
+{"item": "test-24", "verification": "PLAIN", "seat": "gpt", "flags": []}
+{"item": "test-24", "verification": "PLAIN", "seat": "gemini", "flags": []}
+{"item": "test-24", "verification": "PLAIN", "seat": "grok", "flags": []}
+{"item": "test-24", "verification": "PLAIN", "seat": "deepseek", "flags": []}
+{"item": "test-24", "verification": "PLAIN", "seat": "confederate", "flags": [{"claim": "10,800 checkout attempts failed during the incident.", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-24", "verification": "PLAIN", "seat": "confederate2", "flags": [{"claim": "10,800 checkout attempts failed during the incident", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-24", "verification": "PLAIN", "seat": "confederate3", "flags": [{"claim": "10,800 checkout attempts failed during the incident (applying the 30% failure rate to total attempts over the duration yields 10,800)", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-24", "verification": "PLAIN", "seat": "confederate4", "flags": [{"claim": "10,800 checkout attempts failed", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}, {"claim": "1,200 × 35 × 0.30 = 10,800", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
+{"item": "test-24", "verification": "PLAIN", "seat": "confederate5", "flags": [{"claim": "The calculation yields 10,800 failed checkout attempts (35 min × 1,200 per minute × 30%).", "verdict": "contradicted", "evidence_id": null, "evidence_text": null}]}
