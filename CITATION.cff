@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "Who Said It? Majority Pressure, Attribution and Evidence-Bound Verification in Multi-LLM Panels"
+abstract: >-
+  When several AI models deliberate, does a confident, checkable error repeated
+  by some of them become the panel's answer? An entry to the Apart Research
+  AI x Epistemics Research Sprint (13-15 November 2026).
+authors:
+  - family-names: Matthiasson
+    given-names: Thor
+  - family-names: McTiernan
+    given-names: Jennifer
+    name-suffix: Esq.
+date-released: 2026-11-15
+repository-code: "https://github.com/Thormatt/who-said-it"
+url: "https://aiwiththor.com/research/who-said-it"
+license: MIT
